@@ -7,17 +7,20 @@ def moja_poslovalnica(vnesen_id_zaposlenega, pot_do_baze):
     povezava_na_bazo = sqlite3.connect(pot_do_baze)
     cursor = povezava_na_bazo.cursor() 
 
+
     sql =   """ SELECT poslovalnice.ime, poslovalnice.delovni_cas, poslovalnice.postna_stevilka, poslovalnice.kraj, poslovalnice.naslov, poslovalnice.telefon FROM poslovalnice 
                     JOIN zaposleni ON zaposleni.id_poslovalnice = poslovalnice.id_poslovalnice
                         WHERE zaposleni.id_zaposlenega = ? 
             """
 
+
     cursor.execute(sql, (vnesen_id_zaposlenega,))
     rezultat = cursor.fetchone()
-
-    povezava_na_bazo.close()         # zapre povezavo z bazo
+    
+    povezava_na_bazo.close()        
 
     return rezultat
+
 
 
 def poslovodja(vnesen_id_zaposlenega, pot_do_baze):
@@ -26,6 +29,7 @@ def poslovodja(vnesen_id_zaposlenega, pot_do_baze):
     povezava_na_bazo = sqlite3.connect(pot_do_baze)
     cursor = povezava_na_bazo.cursor() 
 
+
     sql =   """ SELECT ime, priimek FROM zaposleni 
                     WHERE delovno_mesto = 'Poslovodja'
                             AND
@@ -33,12 +37,14 @@ def poslovodja(vnesen_id_zaposlenega, pot_do_baze):
                                                 WHERE id_zaposlenega = ?)
             """
 
+
     cursor.execute(sql, (vnesen_id_zaposlenega,))
     rezultat = cursor.fetchone()
 
-    povezava_na_bazo.close()         # zapre povezavo z bazo
+    povezava_na_bazo.close()         
 
     return rezultat
+
 
 
 def izmenovodje(vnesen_id_zaposlenega, pot_do_baze):
@@ -47,6 +53,7 @@ def izmenovodje(vnesen_id_zaposlenega, pot_do_baze):
     povezava_na_bazo = sqlite3.connect(pot_do_baze)
     cursor = povezava_na_bazo.cursor() 
 
+
     sql =   """ SELECT ime, priimek FROM zaposleni 
                     WHERE delovno_mesto = 'Izmenovodja'
                             AND
@@ -54,12 +61,15 @@ def izmenovodje(vnesen_id_zaposlenega, pot_do_baze):
                                                 WHERE id_zaposlenega = ?)
             """
    
+   
     cursor.execute(sql, (vnesen_id_zaposlenega,))
-    rezultat = cursor.fetchall()                          # .fetchall() je za več vrstic
+    # .fetchall() je za več vrstic
+    rezultat = cursor.fetchall()                          
 
-    povezava_na_bazo.close()         # zapre povezavo z bazo
+    povezava_na_bazo.close()         
 
     return rezultat
+    
     
 
 def prodajalci(vnesen_id_zaposlenega, pot_do_baze):
@@ -68,6 +78,7 @@ def prodajalci(vnesen_id_zaposlenega, pot_do_baze):
     povezava_na_bazo = sqlite3.connect(pot_do_baze)
     cursor = povezava_na_bazo.cursor() 
 
+
     sql =   """ SELECT ime, priimek FROM zaposleni 
                     WHERE (delovno_mesto = 'Prodajalec' OR delovno_mesto = 'Prodajalka')
                             AND
@@ -75,10 +86,11 @@ def prodajalci(vnesen_id_zaposlenega, pot_do_baze):
                                                 WHERE id_zaposlenega = ?)
             """
     
+    
     cursor.execute(sql, (vnesen_id_zaposlenega,))
     rezultat = cursor.fetchall()
 
-    povezava_na_bazo.close()         # zapre povezavo z bazo
+    povezava_na_bazo.close()         
 
     return rezultat
     

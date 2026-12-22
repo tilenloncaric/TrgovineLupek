@@ -16,7 +16,7 @@ Podatkovna baza (SQLite) je sestavljena iz petih tabel.
 | `prodaja` | Hrani podatke o prodaji za leto 2024 in 2025. |
 | `zaposleni` | Hrani osebne podatke zaposlenih. |
 
-### ER diagram
+## ER diagram
 ![ER diagram](ER_diagram.png)
 
 ## Namestitev in zagon

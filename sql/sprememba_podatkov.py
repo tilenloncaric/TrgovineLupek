@@ -15,8 +15,7 @@ def preveri_vnos(vnesen_id_zaposlenega, pot_do_baze):
 
 
     cursor.execute(sql, (vnesen_id_zaposlenega,))
-    # takrat, ko spreminjamo vrednosti v tabeli, uporabimo .rowcount
-    rezultat = cursor.rowcount
+    rezultat = cursor.fetchone()
 
     povezava_na_bazo.close()         
 
@@ -37,6 +36,7 @@ def dodaj_sodelavca(vseneno_ime, vnesen_priimek, vnesen_spol, vneseno_delovno_me
 
 
     cursor.execute(sql, (vseneno_ime, vnesen_priimek, vnesen_spol, vneseno_delovno_mesto, vnesen_id_poslovalnica, vnesen_id_zaposlenega, vneseno_geslo))
+    # takrat, ko spreminjamo vrednosti v tabeli, uporabimo .rowcount
     rezultat = cursor.rowcount
     
     povezava_na_bazo.commit()
@@ -88,4 +88,5 @@ def spremeni_podatke_sodelavca(vseneno_ime, vnesen_priimek, vnesen_spol, vneseno
     povezava_na_bazo.close()         
 
     return rezultat
+
 

@@ -82,28 +82,7 @@ Za hitro testiranje različnih nivojev pravic in transakcij so v bazi že na vol
 
 ---
 
-## 🧠 Uporabljeni SQL koncepti
-
-Da bi zadostili vsem zahtevam in kriterijem naprednega dela s podatkovnimi bazami, projekt implementira:
-* **DDL z omejitvami:** `PRIMARY KEY AUTOINCREMENT`, `FOREIGN KEY`, `NOT NULL`, `UNIQUE`, `DEFAULT` ter `CHECK` omejitve (dovoljeni tipi uporabnikov, dovoljeni statusi naročil, pozitivna cena, nenegativna zaloga, ocena med 1 in 5) in `GLOB` vzorec za obliko telefonske številke.
-* **Zahtevnejša stikanja (JOIN):** Uporaba `INNER JOIN` in `LEFT JOIN` poizvedb (vključno s stikanjem čez pet tabel hkrati za sestavo pregleda prejetih naročil za določenega kmetovalca).
-* **Agregacijske funkcije:** Ukazi `COUNT`, `SUM`, `AVG` in `ROUND` v kombinaciji z `GROUP BY` in `HAVING` za dinamični preračun statistik (najbolj prodajani izdelki, promet po posameznih kmetijah, povprečne ocene artiklov).
-* **Varnost in parametrizacija:** Vse poizvedbe so striktno parametrizirane z uporabo placeholderjev (`?`).
-* **Transakcije z vračanjem (ROLLBACK):** Oddaja naročila (`oddaj_narocilo()`) v enem samem
-  transakcijskem bloku znova preveri zalogo vsake postavke, jo zmanjša in naročilu spremeni
-  status. Če katerikoli izdelek nima dovolj zaloge, se izvede `ROLLBACK` in zaloga nobenega
-  izdelka se ne spremeni. Enako velja za preklic naročila, kjer se zaloga vrne nazaj.
-* **Indeksi:** Na tujih ključih, po katerih pogosto filtriramo (`Izdelek(id_kmetije)`,
-  `Kmetija(id_uporabnika)`, `Narocilo(id_uporabnika, status)` …). Poseben primer je
-  **delni unikatni indeks** `idx_ena_kosarica` na `Narocilo(id_uporabnika) WHERE status = 'kosarica'`,
-  ki na ravni baze zagotavlja, da ima uporabnik največ eno odprto košarico hkrati —
-  navadni `UNIQUE` tega ne bi zmogel, ker bi omejil tudi število oddanih naročil.
-
----
-
-## 📁 Struktura projekta
-
-Koda je strogo razdeljena po arhitekturnem vzorcu **MVC (Model-View-Controller)**. Vsa SQL koda se nahaja izključno v sloju modela, medtem ko sta oba vmesnika popolnoma neodvisna od predstavitve podatkov v bazi.
+## Struktura projekta
 
 ```text
 Lokalne-kmetije/

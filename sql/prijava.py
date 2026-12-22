@@ -7,6 +7,7 @@ def preveri_prijavo(vnesen_id_zaposlenega, vneseno_geslo, pot_do_baze):
     povezava_na_bazo = sqlite3.connect(pot_do_baze)
     cursor = povezava_na_bazo.cursor() 
 
+
     sql = """ SELECT * FROM zaposleni 
                 WHERE id_zaposlenega = ? 
                         AND 

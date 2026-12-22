@@ -2,22 +2,19 @@
 
 Seminarska naloga pri predmetu **Podatkovne baze 1**.
 
-Aplikacija omogoča zaposlenim v podjetju trgovine Lupek vstop v osebni profil. V osebnem profilu uporabnik izbira v meniju različne možnostmi. Izpišejo se mu lahko osebni podatki in podatki o poslovalnici v kateri je zaposlen. Pregleda lahko svojo evidenco delovnega časa in račune, ki so bili izdani v njegovi poslovalnici. Če ga zanima poslovna statistika za poslovalnico, lahko pogleda tudi to. Ker gredo v podjetjih zaposleni v pokoj, dajo odpoved ali pa se na novo zaposlijo, aplikacija omogoča tudi vnos novih zaposlenih oziroma njihov izbris.
+Aplikacija omogoča zaposlenim v podjetju trgovine Lupek vstop v osebni profil. V osebnem profilu uporabnik izbira v meniju različne možnosti. Izpišejo se mu lahko osebni podatki in podatki o poslovalnici, v kateri je zaposlen. Pregleda lahko svojo evidenco delovnega časa in račune, ki so bili izdani v njegovi poslovalnici. Če ga zanima poslovna statistika za poslovalnico, lahko pogleda tudi to. Ker gredo v podjetjih zaposleni v pokoj, dajo odpoved ali pa se na novo zaposlijo, aplikacija omogoča tudi vnos novih zaposlenih oziroma njihov izbris. Omogoča tudi spremembo podatkov zaposlenega.
 
----
+## Podatkovni model
 
-## 🗄️ Podatkovni model
-
-Podatkovna baza (SQLite) je sestavljena iz šestih med seboj tesno povezanih tabel:
+Podatkovna baza (SQLite) je sestavljena iz petih tabel.
 
 | Tabela | Opis |
 |---|---|
-| `Uporabnik` | Kupci, lastniki kmetij in administratorji (gesla so varno shranjena z uporabo zgoščevanja). |
-| `Kmetija` | Podatki o posamezni kmetiji; vsaka kmetija pripada natanko enemu uporabniku (lastniku). |
-| `Izdelek` | Ponudba kmetij (cena, pakiranje, trenutna zaloga). |
-| `Narocilo` | Nakupovalne košarice in pretekla naročila s statusi (`kosarica`, `oddano`, `zakljuceno`, `preklicano`). |
-| `Postavka_narocila` | Vezna tabela med naročilom in izdelkom (razrešitev relacije M:N). |
-| `Ocena` | Ocene (1–5 zvezdic) in komentarji kupcev za posamezne izdelke. |
+| `evidenca` | Hrani podatke zaposlenih o prihodih na delo in odhodih iz dela, skupaj z dnevno delovno obvezo za posamezen dan. |
+| `izdelki` | Hrani imena izdelkov, njihove prodajne in nabavne cene, dobavitelje itd. |
+| `poslovalncie` | Hrani podatke o poslovalnici. |
+| `prodaja` | Hrani podatke o prodaji za leto 2024 in 2025. |
+| `zaposleni` | Hrani osebne podatke zaposlenih. |
 
 **Pregled relacij in celovitosti:**
 * `Uporabnik` 1 : N `Kmetija`

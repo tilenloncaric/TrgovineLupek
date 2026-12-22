@@ -9,14 +9,16 @@ def leta(pot_do_baze):
     
     
     sql = """ SELECT DISTINCT SUBSTR(datum, -4) AS leto FROM evidenca
-                ORDER BY leto
+                ORDER BY CAST(leto AS INTEGER)
           """
     
     
     cursor.execute(sql) 
     rezultat = cursor.fetchall()
 
-    povezava_na_bazo.close()         
+    povezava_na_bazo.close()
+    
+    return rezultat
 
 
 
@@ -27,7 +29,7 @@ def mesec(vnesen_id_zaposlenega, izbran_datum, pot_do_baze):
     cursor = povezava_na_bazo.cursor()
     
 
-    sql =  """ SELECT SUM((strftime('%s', cas_odhoda) - strftime('%s', cas_prihoda)) / 60 / 60) AS sestevek, SUM(delovna_obveznost), SUM((strftime('%s', cas_odhoda) - strftime('%s', cas_prihoda)) / 60 / 60 - delovna_obveznost) AS razlika FROM evidenca
+    sql =  """ SELECT SUM((strftime('%s', cas_odhoda) - strftime('%s', cas_prihoda)) / 60 /60) AS sestevek, SUM(delovna_obveznost), SUM((strftime('%s', cas_odhoda) - strftime('%s', cas_prihoda)) / 60 / 60 - delovna_obveznost) AS razlika FROM evidenca
                     WHERE datum LIKE ?
                             AND 
                         id_zaposlenega = ?
@@ -50,7 +52,7 @@ def posamezen_dan(vnesen_id_zaposlenega, izbran_datum, pot_do_baze):
     cursor = povezava_na_bazo.cursor()
 
 
-    sql =  f""" SELECT datum, ((strftime('%s', cas_odhoda) - strftime('%s', cas_prihoda)) / 60 / 60) AS sestevek, delovna_obveznost, ((strftime('%s', cas_odhoda) - strftime('%s', cas_prihoda)) / 60 / 60 - delovna_obveznost) AS razlika FROM evidenca
+    sql =  f""" SELECT datum, cas_prihoda, cas_odhoda, ((strftime('%s', cas_odhoda) - strftime('%s', cas_prihoda)) / 60 / 60) AS sestevek, delovna_obveznost, ((strftime('%s', cas_odhoda) - strftime('%s', cas_prihoda)) / 60 / 60 - delovna_obveznost) AS razlika FROM evidenca
                     WHERE datum LIKE ?
                             AND 
                         id_zaposlenega = ?

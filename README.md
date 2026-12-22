@@ -23,31 +23,11 @@ Podatkovna baza (SQLite) je sestavljena iz petih tabel.
 * `Narocilo` **M : N** `Izdelek` — Relacija je realizirana prek tabele `Postavka_narocila`, ki poleg količine hrani tudi **ceno ob nakupu**. S tem je zagotovljeno, da morebitna kasnejša sprememba cene izdelka ne popači finančne zgodovine starih naročil.
 * `Uporabnik` **M : N** `Izdelek` — Prek tabele `Ocena`. Omejitev `UNIQUE (id_uporabnika, id_izdelka)` preprečuje, da bi isti kupec isti izdelek ocenil več kot enkrat.
 
-Referenčno integriteto varujejo tuji ključi (`PRAGMA foreign_keys = ON`), pri čemer je
-politika brisanja pri vsakem izbrana glede na to, ali je podatek zgodovinski zapis ali ne:
-
-* `ON DELETE RESTRICT` — brisanje zavrnemo, ker bi uničilo zgodovino:
-  * `Kmetija.id_uporabnika` → `Uporabnik`: uporabnika, ki je lastnik kmetije, ni mogoče
-    izbrisati, dokler kmetije ne prenesemo ali izbrišemo.
-  * `Narocilo.id_uporabnika` → `Uporabnik`: uporabnika z zgodovino naročil ne brišemo,
-    ker teh podatkov o prodaji kmetije ne smejo izgubiti.
-  * `Postavka_narocila.id_izdelka` → `Izdelek`: izdelka, ki je bil že naročen, ni mogoče
-    izbrisati; namesto tega mu nastavimo zalogo na 0.
-* `ON DELETE CASCADE` — podrejeni zapis brez nadrejenega nima pomena:
-  * `Izdelek.id_kmetije` → `Kmetija`: z ukinjeno kmetijo se izbrišejo tudi njeni izdelki.
-  * `Postavka_narocila.id_narocila` → `Narocilo`: postavka brez naročila nima pomena.
-  * `Ocena.id_uporabnika` in `Ocena.id_izdelka`: ocena brez avtorja ali izdelka nima pomena.
-
-Brisanje kmetije, katere izdelki so bili že naročeni, prepreči dodatno preverjanje v
-`model.izbrisi_kmetijo()`, saj bi `CASCADE` na izdelkih sicer sprožil `RESTRICT`
-na postavkah naročil in vrgel manj razumljivo napako baze.
-
 ### ER diagram
 ![ER diagram](ER_diagram.jpg)
 
----
 
-## 🚀 Namestitev in zagon
+## Namestitev in zagon
 
 Vsi spodnji ukazi se izvajajo iz **korena repozitorija**.
 
@@ -82,7 +62,7 @@ python3 farm_system/cli.py
 
 ---
 
-## 🔑 Pripravljeni testni računi
+## Pripravljeni testni računi
 
 Za hitro testiranje različnih nivojev pravic in transakcij so v bazi že na voljo naslednji uporabniki:
 
@@ -92,9 +72,6 @@ Za hitro testiranje različnih nivojev pravic in transakcij so v bazi že na vol
 | **Lastnik kmetije** | `cene@med.si` | `cene123` |
 | **Administrator** | `ziva.hribar@kmet.si` | `admin123` |
 
-*Vsa gesla so v bazi shranjena varno s kriptografskim zgoščevanjem (`werkzeug.security`), zato jih v čistopisu ni mogoče prebrati.*
-
----
 
 ## ✨ Funkcionalnosti po vlogah
 

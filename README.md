@@ -1,12 +1,8 @@
-# 🥕 Lokalna tržnica — Spletna in tekstovna aplikacija za lokalne kmetije
+# Trgovine Lupek
 
 Seminarska naloga pri predmetu **Podatkovne baze 1**.
 
-Lokalna tržnica je napredna spletna tržnica, ki povezuje lokalne kmetije s kupci domačih izdelkov (med, sadje, zelenjava, mlečni izdelki, jajca in mesni izdelki). Kmetije lahko podrobno predstavijo svojo ponudbo, kupci pa izdelke brskajo, filtrirajo po regijah ali vrstah, jih dodajajo v interaktivno košarico, oddajo naročilo in pridelke tudi ocenijo.
-
-Aplikacija prikazuje celovito delo z relacijsko podatkovno bazo SQLite in ponuja **dva neodvisna vmesnika nad isto bazo**:
-* **Spletni vmesnik** (`web.py`) – Grafična aplikacija, zgrajena s pomočjo ogrodja Flask.
-* **Tekstovni vmesnik** (`cli.py`) – Hitro upravljanje podatkov in pregled napredne statistike neposredno iz terminala.
+Aplikacija omogoča zaposlenim v podjetju trgovine Lupek vstop v osebni profil. V osebnem profilu uporabnik izbira v meniju različne možnostmi. Izpišejo se mu lahko osebni podatki in podatki o poslovalnici v kateri je zaposlen. Pregleda lahko svojo evidenco delovnega časa in račune, ki so bili izdani v njegovi poslovalnici. Če ga zanima poslovna statistika za poslovalnico, lahko pogleda tudi to. Ker gredo v podjetjih zaposleni v pokoj, dajo odpoved ali pa se na novo zaposlijo, aplikacija omogoča tudi vnos novih zaposlenih oziroma njihov izbris.
 
 ---
 

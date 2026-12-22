@@ -16,16 +16,8 @@ Podatkovna baza (SQLite) je sestavljena iz petih tabel.
 | `prodaja` | Hrani podatke o prodaji za leto 2024 in 2025. |
 | `zaposleni` | Hrani osebne podatke zaposlenih. |
 
-**Pregled relacij in celovitosti:**
-* `Uporabnik` 1 : N `Kmetija`
-* `Kmetija` 1 : N `Izdelek`
-* `Uporabnik` 1 : N `Narocilo`
-* `Narocilo` **M : N** `Izdelek` — Relacija je realizirana prek tabele `Postavka_narocila`, ki poleg količine hrani tudi **ceno ob nakupu**. S tem je zagotovljeno, da morebitna kasnejša sprememba cene izdelka ne popači finančne zgodovine starih naročil.
-* `Uporabnik` **M : N** `Izdelek` — Prek tabele `Ocena`. Omejitev `UNIQUE (id_uporabnika, id_izdelka)` preprečuje, da bi isti kupec isti izdelek ocenil več kot enkrat.
-
 ### ER diagram
 ![ER diagram](ER_diagram.png)
-
 
 ## Namestitev in zagon
 

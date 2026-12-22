@@ -12,7 +12,7 @@ Podatkovna baza (SQLite) je sestavljena iz petih tabel.
 |---|---|
 | `evidenca` | Hrani podatke zaposlenih o prihodih na delo in odhodih iz dela, skupaj z dnevno delovno obvezo za posamezen dan. |
 | `izdelki` | Hrani imena izdelkov, njihove prodajne in nabavne cene, dobavitelje itd. |
-| `poslovalncie` | Hrani podatke o poslovalnici. |
+| `poslovalnice` | Hrani podatke o poslovalnici. |
 | `prodaja` | Hrani podatke o prodaji za leto 2024 in 2025. |
 | `zaposleni` | Hrani osebne podatke zaposlenih. |
 
@@ -56,30 +56,20 @@ python3 farm_system/cli.py
 
 ## Pripravljeni testni računi
 
-Za hitro testiranje različnih nivojev pravic in transakcij so v bazi že na voljo naslednji uporabniki:
+Za uporabo aplikacije lahko uporabimo uporabniško ime in geslo enega izmed spodnjih zaposlenih.
 
-| Vloga | E-poštni naslov | Geslo |
+| Zaposleni | Uporabniško ime | Geslo |
 |---|---|---|
-| **Kupec** | `ana.kranjc@gmail.com` | `ana123` |
-| **Lastnik kmetije** | `cene@med.si` | `cene123` |
-| **Administrator** | `ziva.hribar@kmet.si` | `admin123` |
-
-
-## ✨ Funkcionalnosti po vlogah
-
-* **Neregistrirani obiskovalci:** Brskanje in iskanje izdelkov po imenu, vrsti ali kmetiji, filtriranje po regijah ter vpogled v splošno statistiko tržnice.
-* **Kupec:** Upravljanje interaktivne košarice (dodajanje, spreminjanje količine, odstranjevanje), oddaja naročila s potrditvijo transakcije, pregled lastne zgodovine nakupov ter možnost ocenjevanja izdelkov (1–5 zvezdic + komentar).
-* **Lastnik kmetije:** Nadzorna plošča *Moja kmetija* z ločenim pregledom svojih kmetij, artiklov in prejetih naročil. Omogoča dodajanje/urejanje/brisanje lastnih kmetij ter posodabljanje cen in zalog artiklov. Lastnik lahko prejeta naročila označi kot zaključena, ko kupec izdelke prevzame.
-* **Administrator:** Pregled celotnega seznama uporabnikov, spreminjanje tipov računov, brisanje računov (če niso vezani z RESTRICT omejitvijo) ter polne administrativne pravice nad vsemi kmetijami, izdelki in ocenami na tržnici.
-
----
+| **Luka Bizjak** | `2634` | `6359` |  
+| **Teja Kovač** | `9254` | `6653` | 
 
 ## Struktura projekta
 
+```text
 TrgovineLupek/
-├── README.md               
-├── ER_diagram.png           
-├── .gitignore  
+├── README.md
+├── ER_diagram.png
+├── .gitignore
 ├── baza/
 │   └── ustvari.py
 ├── podatki/
@@ -97,7 +87,7 @@ TrgovineLupek/
 │   ├── racuni.py
 │   └── sprememba_podatkov.py
 ├── static/
-└── templates
+└── templates/
     ├── izpis_racunov.html
     ├── moja_poslovalnica.html
     ├── napaka_v_prijavi.html
@@ -107,3 +97,4 @@ TrgovineLupek/
     ├── sprememba_podatkov.html
     ├── statistika.html
     └── zacetna_stran.html
+```

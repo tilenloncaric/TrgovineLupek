@@ -54,7 +54,7 @@ python3 farm_system/cli.py
 
 ---
 
-## Pripravljeni testni računi
+## Testni računi
 
 Za uporabo aplikacije lahko uporabimo uporabniško ime in geslo enega izmed spodnjih zaposlenih.
 

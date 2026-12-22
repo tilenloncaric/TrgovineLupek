@@ -24,7 +24,7 @@ Podatkovna baza (SQLite) je sestavljena iz petih tabel.
 * `Uporabnik` **M : N** `Izdelek` — Prek tabele `Ocena`. Omejitev `UNIQUE (id_uporabnika, id_izdelka)` preprečuje, da bi isti kupec isti izdelek ocenil več kot enkrat.
 
 ### ER diagram
-![ER diagram](ER_diagram.jpg)
+![ER diagram](ER_diagram.png)
 
 
 ## Namestitev in zagon

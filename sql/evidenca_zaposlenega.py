@@ -23,13 +23,13 @@ def leta(pot_do_baze):
 
 
 def mesec(vnesen_id_zaposlenega, izbran_datum, pot_do_baze):
-    """sešteje oddelane ure zaposlenega v izbranem mesecu in letu, izračuna mesečno obvezo in mesečni manjko oziroma nadure"""
+    """sešteje oddelane ure (v podjetju se šteje kot oddelana le polna ura, torej 8 ur 56 min, pomeni 8 oddelanih ur) zaposlenega v izbranem mesecu in letu, izračuna mesečno obvezo in mesečni manjko oziroma nadure"""
 
     povezava_na_bazo = sqlite3.connect(pot_do_baze)
     cursor = povezava_na_bazo.cursor()
     
 
-    sql =  """ SELECT SUM((strftime('%s', cas_odhoda) - strftime('%s', cas_prihoda)) / 60 /60) AS sestevek, SUM(delovna_obveznost), SUM((strftime('%s', cas_odhoda) - strftime('%s', cas_prihoda)) / 60 / 60 - delovna_obveznost) AS razlika FROM evidenca
+    sql =  """ SELECT SUM((strftime('%s', cas_odhoda) - strftime('%s', cas_prihoda)) / 60 / 60) AS sestevek, SUM(delovna_obveznost), SUM((strftime('%s', cas_odhoda) - strftime('%s', cas_prihoda)) / 60 / 60 - delovna_obveznost) AS razlika FROM evidenca
                     WHERE datum LIKE ?
                             AND 
                         id_zaposlenega = ?
@@ -46,7 +46,7 @@ def mesec(vnesen_id_zaposlenega, izbran_datum, pot_do_baze):
             
             
 def posamezen_dan(vnesen_id_zaposlenega, izbran_datum, pot_do_baze):
-    """sešteje oddelane ure zaposlenega v izbranem mesecu in letu za vsak posamezen dan, izračuna mesečno obvezo in mesečni manjko oziroma nadure"""
+    """sešteje oddelane ure (v podjetju se šteje kot oddelana le polna ura, torej 8 ur 56 min, pomeni 8 oddelanih ur) zaposlenega v izbranem mesecu in letu za vsak posamezen dan, izračuna mesečno obvezo in mesečni manjko oziroma nadure"""
     
     povezava_na_bazo = sqlite3.connect(pot_do_baze)
     cursor = povezava_na_bazo.cursor()

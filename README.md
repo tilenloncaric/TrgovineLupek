@@ -76,24 +76,34 @@ Za hitro testiranje različnih nivojev pravic in transakcij so v bazi že na vol
 
 ## Struktura projekta
 
-```text
-Lokalne-kmetije/
-├── README.md                # Ta dokumentacija
-├── LICENSE                  # Licenčna datoteka
-├── ER_diagram.jpg           # ER diagram
-├── Shema.txt                # Popis menija tekstovnega vmesnika (cli.py)
-├── .gitignore               # Izločene generirane datoteke (farm.db, __pycache__ …)
-└── farm_system/
-    ├── database.py          # Nizkonivojski sloj (povezava, query() / execute() in transakcije)
-    ├── model.py             # MODEL: Edini modul v aplikaciji, ki vsebuje SQL poizvedbe in poslovno logiko
-    ├── web.py               # KRMILNIK: Spletni Flask vmesnik (upravljanje sej, POST/Redirect/GET)
-    ├── cli.py               # KRMILNIK: Tekstovni terminalski vmesnik za delo z bazo
-    ├── init_db.py           # Skripta za brisanje in kreiranje praznih tabel po shemi
-    ├── load_data.py         # Skripta za samodejen uvoz začetnih stanj iz CSV datotek
-    ├── schema.sql           # SQL DDL: Definicija tabel, CHECK omejitev in indeksov
-    ├── requirements.txt     # Seznam potrebnih zunanjih knjižnic
-    ├── data/                # Začetno relacijsko stanje (6 CSV datotek)
-    ├── static/
-    │   └── style.css        # Celotna grafična podoba spletne aplikacije
-    └── templates/           # POGLEDI: Jinja2 predloge z dedovanjem (base.html) in delnimi predlogami (partials/)
-```
+TrgovineLupek/
+├── README.md               
+├── ER_diagram.png           
+├── .gitignore  
+├── baza/
+│   └── ustvari.py
+├── podatki/
+│   ├── evidenca.csv
+│   ├── izdelki.csv
+│   ├── poslovalnice.csv
+│   ├── prodaja.csv
+│   └── zaposleni.csv
+├── sql/
+│   ├── evidenca_zaposlenega.py
+│   ├── podatki_zaposlenega.py
+│   ├── poslovalnica_zaposlenega.py
+│   ├── poslovna_statistika.py
+│   ├── prijava.py
+│   ├── racuni.py
+│   └── sprememba_podatkov.py
+├── static/
+└── templates
+    ├── izpis_racunov.html
+    ├── moja_poslovalnica.html
+    ├── napaka_v_prijavi.html
+    ├── osebna_evidenca.html
+    ├── osebni_podatki.html
+    ├── prijava_v_portal.html
+    ├── sprememba_podatkov.html
+    ├── statistika.html
+    └── zacetna_stran.html

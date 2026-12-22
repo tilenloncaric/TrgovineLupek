@@ -17,6 +17,7 @@ def leta(pot_do_baze):
     rezultat = cursor.fetchall()
 
     povezava_na_bazo.close()
+    return rezultat
     
 
 
@@ -32,7 +33,7 @@ def poslovalnica_uporabnika(vpisan_id_uporabnika, pot_do_baze):
          """
     
     
-    cursor.execute(sql, (vpisan_id_uporabnika))
+    cursor.execute(sql, (vpisan_id_uporabnika,))
     rezultat = cursor.fetchone()
     
     povezava_na_bazo.close()
@@ -180,6 +181,3 @@ def stevilo_prodaj(poslovalnica, izbrano_leto, pot_do_baze):
     povezava_na_bazo.close()
     
     return rezultat
-
-
-
